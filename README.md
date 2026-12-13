@@ -37,7 +37,7 @@ Hosted on Vercel with a Neon PostgreSQL database, fronted by a Caddy reverse pro
 
 ### Prerequisites
 
-- Node.js 24+
+- Node.js 26+
 - A Neon PostgreSQL project (free tier works)
 
 ### Local development
