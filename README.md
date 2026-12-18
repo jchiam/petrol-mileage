@@ -119,15 +119,13 @@ npm run db:migrate   # uses DATABASE_URL_UNPOOLED
 Caddy snippet for the reverse proxy (runs on the NAS, gated by Tailscale):
 
 ```
-import /path/to/docker/Caddyfile.snippet
+import /path/to/deploy/Caddyfile.snippet
 ```
 
-See [`docker/Caddyfile.snippet`](docker/Caddyfile.snippet) for the full block.
+See [`deploy/Caddyfile.snippet`](deploy/Caddyfile.snippet) for the full block.
 
 The snippet proxies to the Vercel deployment and injects `X-Caddy-Auth` from `$CADDY_PROXY_SECRET`. Set `CADDY_PROXY_SECRET` in Caddy's environment to the same value as `PROXY_SECRET` in Vercel's environment variables. Requests arriving at Vercel without the matching header are rejected with 404.
 
 ### Backup & restore
 
 Database backups are handled by Neon (history retention / point-in-time restore in the Neon console).
-
-The previous self-hosted NAS stack (`docker-compose.yml`, `docker/`, `scripts/backup.sh`, `scripts/restore.sh`) is retained in the repo for reference but is no longer the deployment target.
